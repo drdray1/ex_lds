@@ -1,0 +1,58 @@
+name: Factory spec
+description: Spec for the dark code factory (implemented and verified without steering).
+title: "[factory] "
+labels:
+  - factory
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Factory spec
+
+        Fill this in as a spec the dark code factory can implement and verify **without asking any questions**.
+        Assume the implementer and the verifier have read nothing else: every input, output, error shape,
+        and request path/parameter the implementation must honor should be stated here, so acceptance can
+        be checked mechanically against the criteria below.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should the factory build or change? One clear outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: non-goals
+    attributes:
+      label: Non-Goals
+      description: What is explicitly out of scope, so the factory does not gold-plate?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      description: One checkable statement per line (inputs, outputs, error shapes, request paths/params). Each line must be verifiable without asking questions.
+      placeholder: |
+        Mix.install must expose ex_lds/parse/1 accepting a binary
+        parse/1 returns {:ok, term} | {:error, reason} for every input
+        POST /transcode with body {id, opts} returns 200 or 422 with error details
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+      description: Any limits the implementation must respect.
+      value: |
+        - Stable public API: do not change existing function signatures.
+        - No new dependencies.
+        - No network in tests.
+    validations:
+      required: false
+  - type: textarea
+    id: holdout-hint
+    attributes:
+      label: Holdout Hint
+      description: Edge cases a hidden holdout should cover. Never paste holdout code.
+    validations:
+      required: false
