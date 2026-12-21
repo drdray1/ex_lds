@@ -42,11 +42,14 @@ body:
     id: constraints
     attributes:
       label: Constraints
-      description: Any limits the implementation must respect.
+      description: >-
+        Any limits the implementation must respect.
+        New/changed modules must keep overall coverage at or above the project's threshold (coveralls.json / mix.exs test_coverage). Add tests for every new module. Report coverage before and after in the PR body.
       value: |
         - Stable public API: do not change existing function signatures.
         - No new dependencies.
         - No network in tests.
+        - New/changed modules must keep overall coverage at or above the project's threshold (coveralls.json / mix.exs test_coverage). Add tests for every new module. Report coverage before and after in the PR body.
     validations:
       required: false
   - type: textarea
